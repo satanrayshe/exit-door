@@ -1,0 +1,61 @@
+# Fire drill on devnet: connect, get a test bag, sign the exit transaction in the Fake Wallet
+# and wait for the confirmed signature.
+appId: dev.exitdoor.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: connect
+    timeout: 60000
+- tapOn:
+    id: connect
+- extendedWaitUntil:
+    visible:
+      id: com.solana.mobilewalletadapter.fakewallet:id/btn_sign_in
+    timeout: 30000
+- tapOn:
+    id: com.solana.mobilewalletadapter.fakewallet:id/btn_sign_in
+- extendedWaitUntil:
+    visible:
+      id: bags
+    timeout: 30000
+- tapOn:
+    id: tab-drill
+- extendedWaitUntil:
+    visible:
+      id: drill-get-bag
+    timeout: 20000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 5000
+    optional: true
+- tapOn:
+    id: drill-get-bag
+- extendedWaitUntil:
+    visible: Bag is ready
+    timeout: 60000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 4000
+    optional: true
+- tapOn:
+    id: drill-exit
+- extendedWaitUntil:
+    visible:
+      id: com.solana.mobilewalletadapter.fakewallet:id/btn_authorize
+    timeout: 30000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 4000
+    optional: true
+- tapOn:
+    id: com.solana.mobilewalletadapter.fakewallet:id/btn_authorize
+- extendedWaitUntil:
+    visible:
+      id: drill-done
+    timeout: 60000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 8000
+    optional: true
