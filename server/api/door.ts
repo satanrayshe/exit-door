@@ -1,23 +1,33 @@
 // GET /api/door?mint=<token>&usd=500&fiat=inr
 // Door check for one token: can a position of this size get out, and what could shut the door.
-import { poolOhlcvHourly, poolTrades, tokenInfo, tokenPools, tokensMulti, topHolders, usdRate } from '../lib/cg'
+import { NETWORK, onchain, poolOhlcvHourly, PoolResource, poolTrades, tokenInfo, tokenPools, tokensMulti, topHolders, usdRate } from '../lib/cg'
 import { buildFlags, tradeFlow } from '../lib/door'
 import { buyImpactPct, doorFor, doorWidthUsd, exitEstimate } from '../lib/exit'
 import { BadRequest, handle, isAddress, meta, num, q } from '../lib/http'
 
 export default handle(async (req, res) => {
-  const mint = q(req, 'mint')
+  let mint = q(req, 'mint') as string
   if (!isAddress(mint)) throw new BadRequest('mint must be a Solana token address')
   const sizeUsd = Math.min(Math.max(Number(q(req, 'usd') || 500), 1), 1e9)
   const fiat = (q(req, 'fiat') || 'usd').toLowerCase()
 
-  const [multi, poolsRes, infoRes, rate] = await Promise.all([
+  let [multi, poolsRes, infoRes, rate] = await Promise.all([
     tokensMulti([mint]),
     tokenPools(mint).catch(() => ({ data: [] })),
     tokenInfo(mint).catch(() => null),
     usdRate(fiat).catch(() => null),
   ])
-  const token = multi.data?.[0]?.attributes
+  let token = multi.data?.[0]?.attributes
+  if (!token) {
+    // Links to pool pages carry the pool address. If this is a pool, check its base token instead.
+    const asPool = await onchain<{ data: PoolResource }>(`/networks/${NETWORK}/pools/${mint}`, {}, 300_000).catch(() => null)
+    const base = asPool?.data?.relationships?.base_token?.data.id.replace(`${NETWORK}_`, '')
+    if (base && isAddress(base)) {
+      mint = base
+      ;[multi, poolsRes, infoRes] = await Promise.all([tokensMulti([mint]), tokenPools(mint).catch(() => ({ data: [] })), tokenInfo(mint).catch(() => null)])
+      token = multi.data?.[0]?.attributes
+    }
+  }
   if (!token) {
     res.status(404).json({ error: 'CoinGecko has no on-chain data for this address. Check that it is a Solana token mint.' })
     return

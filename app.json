@@ -7,18 +7,19 @@
     "icon": "./assets/images/icon.png",
     "scheme": "exit-door",
     "userInterfaceStyle": "dark",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0C0D0B"
       },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
-      "package": "dev.exitdoor.app"
+      "package": "dev.exitdoor.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -36,21 +37,40 @@
       "expo-font",
       "expo-image",
       "expo-router",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-background-task",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFFFF",
-          "dark": {
-            "backgroundColor": "#000000",
-            "image": "./assets/images/splash-icon.png"
-          },
+          "backgroundColor": "#0C0D0B",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
+          "imageWidth": 160,
           "resizeMode": "contain"
         }
       ],
-      "expo-status-bar",
-      "expo-web-browser"
+      [
+        "expo-notifications",
+        {
+          "color": "#35C46B"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Exit Door uses the camera to scan a token address from a QR code.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-share-intent",
+        {
+          "androidIntentFilters": [
+            "text/*"
+          ],
+          "disableIOS": true
+        }
+      ]
     ],
     "experiments": {
       "reactCompiler": true,
@@ -59,6 +79,11 @@
     "extra": {
       "router": {},
       "eas": {}
-    }
+    },
+    "backgroundColor": "#0C0D0B",
+    "platforms": [
+      "android",
+      "web"
+    ]
   }
 }

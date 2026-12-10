@@ -4,7 +4,9 @@ import { ClusterNetwork } from '@/components/cluster/cluster-network'
 
 export class AppConfig {
   static name = 'Exit Door'
-  static uri = 'https://example.com'
+  static uri = 'https://github.com/satanrayshe/exit-door'
+  // The proxy that holds the CoinGecko API key. No key ships in the app.
+  static api = (process.env.EXPO_PUBLIC_API_URL || 'https://exit-door-api.vercel.app').replace(/\/$/, '')
   static clusters: Cluster[] = [
     {
       id: 'solana:devnet',
@@ -13,10 +15,10 @@ export class AppConfig {
       network: ClusterNetwork.Devnet,
     },
     {
-      id: 'solana:testnet',
-      name: 'Testnet',
-      endpoint: clusterApiUrl('testnet'),
-      network: ClusterNetwork.Testnet,
+      id: 'solana:mainnet',
+      name: 'Mainnet',
+      endpoint: clusterApiUrl('mainnet-beta'),
+      network: ClusterNetwork.Mainnet,
     },
   ]
 }

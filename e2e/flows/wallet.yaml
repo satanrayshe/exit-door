@@ -1,0 +1,87 @@
+# Connect through Mobile Wallet Adapter with the Fake Wallet, read a sample wallet,
+# open a door check, set an alarm and run the alarm check.
+appId: dev.exitdoor.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: connect
+    timeout: 60000
+- takeScreenshot: 01-start
+- tapOn:
+    id: connect
+- extendedWaitUntil:
+    visible:
+      id: com.solana.mobilewalletadapter.fakewallet:id/btn_sign_in
+    timeout: 30000
+- takeScreenshot: 02-fake-wallet-sign-in
+- tapOn:
+    id: com.solana.mobilewalletadapter.fakewallet:id/btn_sign_in
+- extendedWaitUntil:
+    visible:
+      id: bags
+    timeout: 30000
+- takeScreenshot: 03-connected-empty
+- tapOn:
+    id: load-sample
+- extendedWaitUntil:
+    visible:
+      id: total-exit
+    timeout: 40000
+- takeScreenshot: 04-sample-bags
+- tapOn:
+    id: tab-check
+- extendedWaitUntil:
+    visible: Trending on Solana right now
+    timeout: 20000
+- takeScreenshot: 05-check
+- tapOn:
+    id: tab-bags
+- tapOn:
+    id: worst-bag
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: exit-value
+    timeout: 40000
+- takeScreenshot: 06-door-check
+- scrollUntilVisible:
+    element:
+      id: set-alarm
+    direction: DOWN
+- tapOn:
+    id: set-alarm
+- scrollUntilVisible:
+    element:
+      id: alarm-save
+    direction: DOWN
+- tapOn:
+    id: alarm-threshold-5
+- tapOn:
+    id: alarm-save
+- tapOn:
+    text: Allow
+    optional: true
+- takeScreenshot: 07-alarm-set
+- back
+- tapOn:
+    id: tab-alarms
+- tapOn:
+    id: check-now
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 08-alarms
+- swipe:
+    start: 50%, 1%
+    end: 50%, 60%
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 09-notification
+- pressKey: back
+- tapOn:
+    id: tab-drill
+- takeScreenshot: 10-drill
+- tapOn:
+    id: tab-settings
+- takeScreenshot: 11-settings

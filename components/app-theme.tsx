@@ -1,20 +1,17 @@
 import { PropsWithChildren } from 'react'
-import { DarkTheme as AppThemeDark, DefaultTheme as AppThemeLight, ThemeProvider } from 'expo-router'
-import { useColorScheme } from 'react-native'
+import { DarkTheme, ThemeProvider } from 'expo-router'
+import { C } from '@/constants/theme'
 
+const theme = {
+  ...DarkTheme,
+  colors: { ...DarkTheme.colors, background: C.bg, card: C.bg, border: C.line, primary: C.green, text: C.text },
+}
+
+// The app has one look. It does not follow the system light mode.
 export function useAppTheme() {
-  const colorScheme = useColorScheme()
-  const isDark = colorScheme === 'dark'
-  const theme = isDark ? AppThemeDark : AppThemeLight
-  return {
-    colorScheme,
-    isDark,
-    theme,
-  }
+  return { colorScheme: 'dark' as const, isDark: true, theme }
 }
 
 export function AppTheme({ children }: PropsWithChildren) {
-  const { theme } = useAppTheme()
-
   return <ThemeProvider value={theme}>{children}</ThemeProvider>
 }

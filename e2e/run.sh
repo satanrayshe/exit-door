@@ -21,5 +21,7 @@ for flow in flows/*.yaml; do
   sleep 2
   adb pull "/sdcard/$name.mp4" "out/$name.mp4" || true
 done
-adb logcat -d -t 3000 > out/logcat.txt || true
+adb exec-out screencap -p > out/final.png || true
+adb logcat -d -t 4000 > out/logcat.txt || true
+find out -type f | head -100
 exit $status
