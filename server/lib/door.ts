@@ -113,7 +113,10 @@ export function buildFlags(input: {
 
   if (marketCapUsd && marketCapUsd > 0) {
     const backing = (liquidityUsd / marketCapUsd) * 100
-    if (backing < 1) {
+    if (backing < 1 && info?.coingecko_coin_id) {
+      // Listed coins usually trade on exchanges too, so thin DEX liquidity is a caution, not an alarm.
+      flags.push({ level: 'warn', title: 'Little of its liquidity is on-chain', detail: `${usd(liquidityUsd)} sits in DEX pools against a ${usd(marketCapUsd)} valuation. Large sales may need an exchange.` })
+    } else if (backing < 1) {
       flags.push({ level: 'bad', title: 'Price is thinly backed', detail: `${usd(liquidityUsd)} of liquidity stands behind a ${usd(marketCapUsd)} valuation (${backing.toFixed(2)}%).` })
     } else if (backing < 5) {
       flags.push({ level: 'warn', title: 'Liquidity is small next to the valuation', detail: `${usd(liquidityUsd)} of liquidity behind ${usd(marketCapUsd)} (${backing.toFixed(1)}%).` })
