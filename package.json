@@ -15,27 +15,17 @@
     "start": "expo start",
     "web": "expo start --web"
   },
-  "displayName": "Expo Web3.js Wallet example",
-  "description": "A wallet template for building a Solana mobile app with Expo, React Native, and Web3.js.",
+  "displayName": "Exit Door",
+  "description": "What your Solana bags are really worth if you sell now, and an alarm when the exit narrows.",
   "usecase": "Mobile",
   "keywords": [
-    "expo",
+    "solana",
+    "solana-mobile",
     "mobile-wallet-adapter",
-    "react-native",
-    "solana-web3js",
-    "wallet",
-    "wallet-ui"
+    "coingecko",
+    "expo",
+    "react-native"
   ],
-  "expo": {
-    "doctor": {
-      "reactNativeDirectoryCheck": {
-        "exclude": [
-          "react-native-snackbar"
-        ],
-        "listUnknownPackages": false
-      }
-    }
-  },
   "main": "./index.js",
   "version": "1.0.0",
   "dependencies": {
@@ -76,7 +66,6 @@
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.10.1",
     "react-native-screens": "~4.30.0",
-    "react-native-snackbar": "^2.9.0",
     "react-native-svg": "15.16.0",
     "react-native-web": "~0.21.4",
     "react-native-webview": "14.0.1",

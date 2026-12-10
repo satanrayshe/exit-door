@@ -2,7 +2,7 @@ import { AppButton } from '@/components/app-button'
 import { AppView } from '@/components/app-view'
 import { AppText } from '@/components/app-text'
 import { PublicKey } from '@solana/web3.js'
-import Snackbar from 'react-native-snackbar'
+import { toast } from '@/utils/toast'
 import { ActivityIndicator, TextInput, View } from 'react-native'
 import React, { useState } from 'react'
 import { useThemeColor } from '@/hooks/use-theme-color'
@@ -52,10 +52,7 @@ export function DemoFeatureSignMessage({ address }: { address: PublicKey }) {
                 .mutateAsync({ message })
                 .then(() => {
                   console.log(`Signed message: ${message} with ${address.toString()}`)
-                  Snackbar.show({
-                    text: `Signed message with ${ellipsify(address.toString(), 8)}`,
-                    duration: Snackbar.LENGTH_SHORT,
-                  })
+                  toast(`Signed message with ${ellipsify(address.toString(), 8)}`)
                 })
                 .catch((err) => console.log(`Error signing message: ${err}`, err))
             }}
