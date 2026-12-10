@@ -142,7 +142,7 @@ Release APK, as CI builds it:
 
 ```bash
 npx expo prebuild -p android --no-install
-cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 -Pandroid.enableMinifyInReleaseBuilds=false
 ```
 
 ### Proxy
