@@ -87,7 +87,9 @@ which carry the same data at lower rate limits.
 - **SKR.** The Seeker token has a pinned door check on the Check tab.
 
 The wallet flow is tested on every push: GitHub Actions builds the APK, boots an Android emulator, installs the
-Fake Wallet and runs the flows in `e2e/flows` with Maestro.
+Fake Wallet and runs the flows in `e2e/flows` with Maestro. They cover sign-in, the door check, an alarm firing as
+a notification, and a drill transaction signed in the wallet and confirmed on devnet. The app has been tested on
+the emulator with the Fake Wallet, not yet on a physical Seeker.
 
 ## How the numbers are worked out
 
