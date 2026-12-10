@@ -9,7 +9,7 @@ an alarm, and the exit is one signature away.
 Built for the Long Tail hackathon (CoinGecko API x Superteam), Seeker Mobile Apps track.
 
 - **APK:** [latest release](https://github.com/satanrayshe/exit-door/releases/latest)
-- **Demo video:** see the release notes
+- **Demo video:** https://youtu.be/ibPIuZR-vVo
 - **API proxy and landing page:** https://exit-door-api.vercel.app
 
 | Bags | Door check | Alarm | Fire drill |
