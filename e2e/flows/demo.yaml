@@ -1,0 +1,155 @@
+# The walk-through used for the demo recording: the same steps as wallet.yaml, paced for a viewer,
+# plus search by name and the SKR door check.
+appId: dev.exitdoor.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: connect
+    timeout: 60000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 5000
+    optional: true
+- tapOn:
+    id: connect
+- extendedWaitUntil:
+    visible:
+      id: com.solana.mobilewalletadapter.fakewallet:id/btn_sign_in
+    timeout: 30000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 4000
+    optional: true
+- tapOn:
+    id: com.solana.mobilewalletadapter.fakewallet:id/btn_sign_in
+- extendedWaitUntil:
+    visible:
+      id: bags
+    timeout: 30000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 4000
+    optional: true
+- tapOn:
+    id: load-sample
+- extendedWaitUntil:
+    visible:
+      id: total-exit
+    timeout: 40000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 7000
+    optional: true
+- tapOn:
+    id: worst-bag
+- extendedWaitUntil:
+    visible:
+      id: exit-value
+    timeout: 40000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 6000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: set-alarm
+    direction: DOWN
+    speed: 25
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 5000
+    optional: true
+- tapOn:
+    id: set-alarm
+- scrollUntilVisible:
+    element:
+      id: alarm-save
+    direction: DOWN
+- tapOn:
+    id: alarm-threshold-5
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 2000
+    optional: true
+- tapOn:
+    id: alarm-save
+- tapOn:
+    text: Allow
+    optional: true
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 2000
+    optional: true
+- back
+- tapOn:
+    id: tab-alarms
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 2500
+    optional: true
+- tapOn:
+    id: check-now
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 9000
+    optional: true
+- tapOn:
+    id: tab-check
+- extendedWaitUntil:
+    visible: Trending on Solana right now
+    timeout: 20000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 3000
+    optional: true
+- tapOn:
+    id: address-input
+- inputText: bonk
+- hideKeyboard
+- tapOn:
+    id: check-go
+- extendedWaitUntil:
+    visible: Tokens matching "bonk"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 5000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: seeker-skr
+    direction: DOWN
+- tapOn:
+    id: seeker-skr
+- extendedWaitUntil:
+    visible:
+      id: exit-value
+    timeout: 40000
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 6000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: set-alarm
+    direction: DOWN
+    speed: 25
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 4000
+    optional: true
+- back
+- tapOn:
+    id: tab-drill
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 6000
+    optional: true
+- tapOn:
+    id: tab-settings
+- extendedWaitUntil:
+    visible: pause-marker-never-shown
+    timeout: 5000
+    optional: true

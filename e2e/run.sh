@@ -22,7 +22,7 @@ status=0
 for flow in flows/*.yaml; do
   name="$(basename "$flow" .yaml)"
   if [ "$which" != "all" ] && [ "$which" != "$name" ]; then continue; fi
-  adb shell screenrecord --bit-rate 6000000 --time-limit 175 "/sdcard/$name.mp4" &
+  adb shell screenrecord --bit-rate 6000000 --time-limit 180 "/sdcard/$name.mp4" &
   rec=$!
   (cd out && maestro test "../$flow" --debug-output "debug-$name") || status=1
   maestro hierarchy > "out/hierarchy-$name.json" 2>/dev/null || true
@@ -31,6 +31,11 @@ for flow in flows/*.yaml; do
   sleep 2
   adb pull "/sdcard/$name.mp4" "out/$name.mp4" || true
 done
+# Share a link to the app the way another app would, and capture where it lands.
+adb shell am start -a android.intent.action.SEND -t text/plain -n dev.exitdoor.app/.MainActivity \
+  --es android.intent.extra.TEXT "https://www.geckoterminal.com/solana/tokens/SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3" || true
+sleep 15
+adb exec-out screencap -p > out/shared.png || true
 adb exec-out screencap -p > out/final.png || true
 adb logcat -d -b crash > out/crash.txt || true
 adb logcat -d -t 4000 > out/logcat.txt || true

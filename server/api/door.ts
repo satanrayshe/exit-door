@@ -35,6 +35,10 @@ export default handle(async (req, res) => {
   const pools = [...poolsRes.data].sort((a, b) => (num(b.attributes.reserve_in_usd) ?? 0) - (num(a.attributes.reserve_in_usd) ?? 0))
   const topPool = pools[0] ?? null
   const liquidityUsd = num(token.total_reserve_in_usd) ?? 0
+  // A dead pool can report a reserve valued at a stale price, far above the token's total. When
+  // the pools add up to more than twice the total, show each pool's share of the total instead.
+  const poolSum = pools.reduce((sum, p) => sum + (num(p.attributes.reserve_in_usd) ?? 0), 0)
+  const poolShare = (reserve: number | null) => (reserve !== null && poolSum > liquidityUsd * 2 ? (reserve / poolSum) * liquidityUsd : reserve)
   const marketCapUsd = num(token.market_cap_usd) ?? num(token.fdv_usd)
 
   const [tradesRes, ohlcvRes, holdersRes] = await Promise.all([
@@ -83,7 +87,7 @@ export default handle(async (req, res) => {
       name: p.attributes.name,
       dex: p.relationships?.dex?.data.id ?? null,
       createdAt: p.attributes.pool_created_at,
-      liquidityUsd: num(p.attributes.reserve_in_usd),
+      liquidityUsd: poolShare(num(p.attributes.reserve_in_usd)),
       volume24hUsd: num(p.attributes.volume_usd?.h24),
       buys24h: p.attributes.transactions?.h24?.buys ?? null,
       sells24h: p.attributes.transactions?.h24?.sells ?? null,
