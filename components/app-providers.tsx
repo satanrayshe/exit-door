@@ -4,8 +4,9 @@ import { PropsWithChildren } from 'react'
 import { AuthProvider } from '@/components/auth/auth-provider'
 import { ClusterProvider, useCluster } from '@/components/cluster/cluster-provider'
 import { AppTheme } from '@/components/app-theme'
+import { AppConfig } from '@/constants/app-config'
 
-const identity = { name: 'Exit Door' }
+const identity = { name: AppConfig.name, uri: AppConfig.uri, icon: 'icon.png' }
 const queryClient = new QueryClient()
 export function AppProviders({ children }: PropsWithChildren) {
   return (

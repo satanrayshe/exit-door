@@ -7,6 +7,16 @@ adb install -r apk/app-release.apk
 adb install -r apk/fakewallet-v1-debug.apk
 adb shell pm list packages | grep -iE "exitdoor|fakewallet" | tee out/packages.txt
 
+# Cold start once before the flows, so a crash at launch is caught with its stack trace.
+adb logcat -c || true
+adb shell monkey -p dev.exitdoor.app -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 20
+adb shell pidof dev.exitdoor.app > out/pid.txt || echo "not running after launch" | tee out/pid.txt
+adb logcat -d -b crash > out/crash-launch.txt || true
+adb logcat -d | grep -E "ReactNativeJS|AndroidRuntime|exitdoor|SoLoader|libc    :|DEBUG   :" | tail -300 > out/launch.txt || true
+adb exec-out screencap -p > out/launch.png || true
+tail -60 out/crash-launch.txt
+
 which="${1:-all}"
 status=0
 for flow in flows/*.yaml; do
@@ -22,6 +32,7 @@ for flow in flows/*.yaml; do
   adb pull "/sdcard/$name.mp4" "out/$name.mp4" || true
 done
 adb exec-out screencap -p > out/final.png || true
+adb logcat -d -b crash > out/crash.txt || true
 adb logcat -d -t 4000 > out/logcat.txt || true
 find out -type f | head -100
 exit $status

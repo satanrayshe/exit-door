@@ -120,6 +120,7 @@ export const api = {
   watch: (items: { mint: string; amount: number }[]) =>
     request<Meta & { bags: Bag[] }>(`/api/watch?items=${items.map((i) => `${i.mint}:${i.amount}`).join(',')}`),
   trending: () => request<Trending>('/api/trending'),
+  search: (query: string) => request<Trending>(`/api/search?q=${encodeURIComponent(query)}`),
   sample: () => request<{ address: string; note: string }>('/api/sample'),
   quote: (mint: string, raw: string) => request<QuoteResponse>(`/api/quote?mint=${mint}&raw=${raw}`),
   swap: (owner: string, mint: string, raw: string, slippageBps: number) =>

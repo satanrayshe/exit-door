@@ -1,4 +1,3 @@
-import { PortalHost } from '@rn-primitives/portal'
 import { useFonts } from 'expo-font'
 import { Stack, useRouter } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
@@ -50,7 +49,6 @@ export default function RootLayout() {
           <StatusBar style="light" />
         </AppProviders>
       </ShareIntentProvider>
-      <PortalHost />
     </View>
   )
 }

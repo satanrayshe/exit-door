@@ -133,7 +133,7 @@ export default function SettingsScreen() {
             Data access: {health.data.source === 'coingecko-pro' ? 'CoinGecko API (paid plan)' : health.data.source === 'coingecko-demo' ? 'CoinGecko API (demo key)' : 'CoinGecko public endpoints'} · Drill relayer {health.data.drill ? 'ready' : 'not configured'}
           </T>
         ) : null}
-        <Pressable onPress={() => Linking.openURL(AppConfig.uri).catch(() => {})}>
+        <Pressable onPress={() => Linking.openURL(AppConfig.repo).catch(() => {})}>
           <T size="sm" tone="muted" style={{ textDecorationLine: 'underline' }}>
             Source code
           </T>

@@ -5,7 +5,7 @@ import React, { useState } from 'react'
 import { Pressable, TextInput, View } from 'react-native'
 import { Attribution, Button, Card, Row, Screen, T } from '@/components/ui/kit'
 import { C, mono } from '@/constants/theme'
-import { api } from '@/lib/api'
+import { api, type Trending } from '@/lib/api'
 import { age, extractAddress, money, short, signedPct } from '@/lib/format'
 import { recentStore, useStore } from '@/lib/store'
 import { toast } from '@/utils/toast'
@@ -18,13 +18,23 @@ export default function CheckScreen() {
 
   const go = (mint: string) => router.push({ pathname: '/token/[mint]', params: { mint } })
 
+  const [query, setQuery] = useState('')
+  const found = useQuery({ queryKey: ['search', query], queryFn: () => api.search(query), enabled: query.length >= 2, staleTime: 60_000 })
+
+  // An address or link goes straight to the door check. Anything else is searched by name.
   function check(input: string) {
     const address = extractAddress(input)
-    if (!address) {
-      toast('That does not contain a Solana token address.', true)
+    if (address) {
+      setQuery('')
+      go(address)
       return
     }
-    go(address)
+    const name = input.trim()
+    if (name.length < 2) {
+      toast('Type a token name, or paste an address or link.', true)
+      return
+    }
+    setQuery(name)
   }
 
   async function paste() {
@@ -43,13 +53,13 @@ export default function CheckScreen() {
         Check a door before you walk in
       </T>
       <T tone="muted" size="sm">
-        Paste a token address or a link from GeckoTerminal, DEX Screener, Jupiter, Birdeye or pump.fun. You can also share a link to Exit Door from any app.
+        Type a name, or paste a token address or a link from GeckoTerminal, DEX Screener, Jupiter, Birdeye or pump.fun. You can also share a link to Exit Door from any app.
       </T>
       <TextInput
         testID="address-input"
         value={text}
         onChangeText={setText}
-        placeholder="Token address or link"
+        placeholder="Name, address or link"
         placeholderTextColor={C.faint}
         autoCapitalize="none"
         autoCorrect={false}
@@ -73,6 +83,37 @@ export default function CheckScreen() {
         <Button testID="scan" kind="secondary" label="Scan" onPress={() => router.push('/scan')} />
       </Row>
 
+      {query ? (
+        <Card>
+          <T caps tone="faint">
+            Tokens matching "{query}"
+          </T>
+          {found.isLoading ? <T tone="muted" size="sm">Searching</T> : null}
+          {found.isError ? <T tone="muted" size="sm">{found.error.message}</T> : null}
+          {found.data && found.data.tokens.length === 0 ? <T tone="muted" size="sm">Nothing on Solana matches that name.</T> : null}
+          {found.data?.tokens.map((t) => <TokenRow key={t.mint} t={t} onPress={() => go(t.mint)} />)}
+          <T tone="faint" size="xs">
+            Many tokens share a name. Check the address before you trust a result.
+          </T>
+        </Card>
+      ) : null}
+
+      <Pressable onPress={() => go(SKR)} testID="seeker-skr">
+        <Card>
+          <Row>
+            <View style={{ flex: 1 }}>
+              <T bold>SKR</T>
+              <T size="xs" tone="faint">
+                The Seeker token. Check its door.
+              </T>
+            </View>
+            <T tone="green" size="sm" bold>
+              Check
+            </T>
+          </Row>
+        </Card>
+      </Pressable>
+
       {recent.length ? (
         <Card>
           <T caps tone="faint">
@@ -94,30 +135,36 @@ export default function CheckScreen() {
         </T>
         {trending.isLoading ? <T tone="muted" size="sm">Loading</T> : null}
         {trending.isError ? <T tone="muted" size="sm">Could not load the trending list.</T> : null}
-        {trending.data?.tokens.map((t) => (
-          <Pressable key={t.mint} onPress={() => go(t.mint)} testID={`trending-${t.symbol}`} android_ripple={{ color: C.raised }}>
-            <Row style={{ paddingVertical: 6 }}>
-              <View style={{ flex: 1 }}>
-                <T bold numberOfLines={1}>
-                  {t.symbol}
-                </T>
-                <T size="xs" tone="faint" num>
-                  {short(t.mint, 4)} · pool {age(t.createdAt)}
-                </T>
-              </View>
-              <View style={{ alignItems: 'flex-end' }}>
-                <T num size="sm">
-                  {money(t.liquidityUsd, undefined, true)} in pool
-                </T>
-                <T num size="xs" tone={(t.change24hPct ?? 0) < 0 ? 'red' : 'green'}>
-                  {signedPct(t.change24hPct)} 24h
-                </T>
-              </View>
-            </Row>
-          </Pressable>
-        ))}
+        {trending.data?.tokens.map((t) => <TokenRow key={t.mint} t={t} onPress={() => go(t.mint)} />)}
       </Card>
       <Attribution />
     </Screen>
+  )
+}
+
+const SKR = 'SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3'
+
+function TokenRow({ t, onPress }: { t: Trending['tokens'][number]; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} testID={`token-${t.symbol}`} android_ripple={{ color: C.raised }}>
+      <Row style={{ paddingVertical: 6 }}>
+        <View style={{ flex: 1 }}>
+          <T bold numberOfLines={1}>
+            {t.symbol}
+          </T>
+          <T size="xs" tone="faint" num>
+            {short(t.mint, 4)} · pool {age(t.createdAt)}
+          </T>
+        </View>
+        <View style={{ alignItems: 'flex-end' }}>
+          <T num size="sm">
+            {money(t.liquidityUsd, undefined, true)} in pool
+          </T>
+          <T num size="xs" tone={(t.change24hPct ?? 0) < 0 ? 'red' : 'green'}>
+            {signedPct(t.change24hPct)} 24h
+          </T>
+        </View>
+      </Row>
+    </Pressable>
   )
 }

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exit Door: what your Solana bags are really worth</title>
+    <meta name="description" content="An Android app for Seeker that shows what your tokens would fetch if you sold them now, and wakes you when that exit starts to close." />
+    <link rel="icon" href="/icon.png" />
+    <style>
+      :root { --bg: #0c0d0b; --surface: #151713; --line: #2b2f27; --text: #eeede6; --muted: #9c9d90; --green: #35c46b; --red: #ec5b4f; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+      main { max-width: 920px; margin: 0 auto; padding: 56px 24px 80px; }
+      .kicker { color: var(--green); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+      h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.08; margin: 18px 0 0; letter-spacing: -0.02em; }
+      h1 span { color: var(--green); display: block; }
+      p.lead { color: var(--muted); max-width: 640px; margin: 24px 0 32px; }
+      .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+      a.button { display: inline-block; padding: 13px 20px; border-radius: 6px; font-weight: 700; text-decoration: none; }
+      a.primary { background: var(--green); color: #07140c; }
+      a.secondary { border: 1px solid var(--line); color: var(--text); }
+      .bar { height: 14px; background: #431a17; border-radius: 2px; overflow: hidden; margin: 14px 0; }
+      .bar i { display: block; height: 100%; width: 50%; background: var(--red); }
+      section { margin-top: 64px; }
+      h2 { font-size: 22px; margin: 0 0 12px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
+      .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+      .shots img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+      ol, ul { color: var(--muted); padding-left: 20px; }
+      li { margin: 6px 0; }
+      li b, p b { color: var(--text); }
+      footer { margin-top: 64px; color: var(--muted); font-size: 14px; }
+      a { color: var(--text); }
+      code { font: 14px ui-monospace, Consolas, monospace; color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">Exit Door · Android app for Seeker</div>
+      <h1>Your wallet shows what your tokens are priced at.<span>This shows what you could walk out with.</span></h1>
+      <p class="lead">
+        For small Solana tokens, price times balance is not money you can take. Exit Door reads the pools behind every token you hold and
+        tells you what selling the whole bag would return right now. When that number starts to fall, your phone sounds an alarm.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/satanrayshe/exit-door/releases/latest">Download the APK</a>
+        <a class="button secondary" href="https://github.com/satanrayshe/exit-door">Source on GitHub</a>
+      </div>
+
+      <section>
+        <div class="card">
+          <b>How to read it</b>
+          <div class="bar"><i></i></div>
+          <p style="margin: 0; color: var(--muted)">
+            The whole bar is a bag at its listed price. The lit part is what the token's pools would pay if you sold all of it now.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>On the phone</h2>
+        <div class="shots">
+          <img src="/screens/bags.png" alt="Bags screen: listed value next to exit value for each token" />
+          <img src="/screens/door-check.png" alt="Door check for one token" />
+          <img src="/screens/alarm.png" alt="An exit alarm as an Android notification" />
+          <img src="/screens/drill.png" alt="Fire drill: a rehearsed exit signed in the wallet on devnet" />
+        </div>
+      </section>
+
+      <section>
+        <h2>What it does</h2>
+        <ul>
+          <li><b>Bags.</b> Connect through Mobile Wallet Adapter and see listed value next to exit value for everything you hold.</li>
+          <li><b>Door check.</b> Paste, search, scan or share any Solana token into the app before you buy it.</li>
+          <li><b>Alarms.</b> Background checks with a high-priority notification when a bag gets harder to sell.</li>
+          <li><b>Fire drill.</b> Rehearse the signing flow on devnet with a test bag. No SOL needed.</li>
+          <li><b>Exit.</b> On mainnet, sell the bag to USDC with one signature in your wallet.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>This server</h2>
+        <p style="color: var(--muted)">
+          This address is the app's API proxy. It holds the CoinGecko API key so none ships in the APK, computes exit values, and relays
+          devnet drill transactions. Try <a href="/api/health"><code>/api/health</code></a> or
+          <a href="/api/trending"><code>/api/trending</code></a>.
+        </p>
+      </section>
+
+      <footer>
+        <a href="https://www.coingecko.com/en/api/?utm_source=exit-door&utm_medium=referral">Data by CoinGecko API</a> · Built for the Long
+        Tail hackathon, Seeker Mobile Apps track · Estimates, not financial advice.
+      </footer>
+    </main>
+  </body>
+</html>

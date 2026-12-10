@@ -22,7 +22,7 @@ const USD_SIZES = [100, 500, 2000, 10000]
 // Round sizes in the display currency: 100 USD becomes 10,000 INR rather than 9,276.53.
 function sizesFor(fiat: Fiat): { label: string; usd: number }[] {
   const scale = fiat.code === 'usd' ? 1 : 10 ** Math.round(Math.log10(fiat.perUsd))
-  return USD_SIZES.map((s) => ({ usd: (s * scale) / fiat.perUsd, label: money((s * scale) / fiat.perUsd, fiat, true) }))
+  return USD_SIZES.map((s) => ({ usd: (s * scale) / fiat.perUsd, label: money((s * scale) / fiat.perUsd, fiat, true).replace(/\.0+(?=[KMB]?$)/, '') }))
 }
 
 export default function TokenScreen() {
